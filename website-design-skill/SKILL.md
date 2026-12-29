@@ -6,8 +6,6 @@ description: >
 
 # Website Design
 
-From Ruskin Consulting Training Module 37.
-
 A well-designed website builds trust, generates leads, and supports every paid and organic marketing effort. A poorly designed website wastes every dollar spent driving traffic to it. Evaluating and improving client websites is part of the job.
 
 **For standalone campaign pages used with paid traffic, also reference the landing-pages skill. The two skills work together.**
@@ -169,6 +167,19 @@ Every client site must be evaluated on mobile, not just desktop.
 
 Use Google PageSpeed Insights to check all three. A score of 90+ on desktop is achievable for most sites. On mobile, 70+ is a solid floor with 90+ being excellent. Poor Core Web Vitals hurt both organic rankings and Google Ads Quality Score.
 
+## Basic WordPress Upkeep
+
+If the site runs on WordPress, include these notes in any audit:
+
+- Keep plugins, the theme, and WordPress core updated. Out of date plugins are a common cause of broken forms and hacked sites.
+- Back up the site before any update.
+- After updates, confirm the homepage and key landing pages load, forms still submit, and tracking still fires.
+- Do not update every site in a batch without checking each one.
+
+For a full maintenance routine, use the wordpress-plugin-updates skill.
+
+---
+
 **Schema Markup (Structured Data)**
 
 For local service businesses, adding LocalBusiness schema to the homepage and contact page tells Google the business name, address, phone number, service area, and hours in a machine-readable format. This improves visibility in local search results, Knowledge Panels, and can feed directly into Google Ads location assets. Flag missing schema as a recommendation during any website audit.
@@ -180,16 +191,18 @@ For local service businesses, adding LocalBusiness schema to the homepage and co
 Use this during the initial account check-in (ASH) or any time a website review is needed.
 
 **Technical:**
-- [ ] Site is on HTTPS — check that the URL shows a padlock and all pages redirect from HTTP to HTTPS. Flag immediately if missing.
+- [ ] Site is on HTTPS. Check that the URL shows a padlock and all pages redirect from HTTP to HTTPS. Flag immediately if missing.
 - [ ] Google PageSpeed Insights checked on both mobile and desktop (90+ desktop, 70+ mobile floor)
 - [ ] Core Web Vitals reviewed: LCP under 2.5s, CLS under 0.1, INP under 200ms
 - [ ] Site is mobile responsive and tested on a real mobile device or emulator
-- [ ] All pages load without errors — no broken pages or 404s
+- [ ] All pages load without errors. No broken pages or 404s
 - [ ] Contact forms submit correctly and leads are tracked
 - [ ] Phone numbers and emails are clickable on mobile
 - [ ] Sitemap exists and is submitted to Search Console
 - [ ] Privacy Policy and Terms and Conditions pages exist
 - [ ] No HTTP links on an HTTPS site (mixed content errors)
+- [ ] WordPress plugins, theme, and core are current, or outdated items are flagged
+- [ ] A recent backup exists before any recommended update
 
 **Content and Design:**
 - [ ] All 20 components present or accounted for
@@ -228,5 +241,6 @@ You are responsible for the success of the client's landing pages unless the cli
 | Poor design | Show 2-3 better examples and explain the impact on conversions |
 | No Privacy Policy | Flag as urgent, it is a legal requirement and blocks Google Analytics |
 | Not mobile responsive | Show screenshots of the breakage and request a fix before launching paid campaigns |
+| Outdated WordPress plugins | Flag the plugins, recommend a backup, then update one site at a time and confirm the site still loads |
 
 Document every recommendation and the client's response. If performance suffers because the client refused a documented recommendation, that is on record.

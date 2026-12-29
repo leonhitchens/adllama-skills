@@ -85,7 +85,7 @@ These phrases appear in a large share of losing proposals. Experienced clients h
 
 ## Format rules
 
-- Salutation: `Howdy,` with the comma. No exceptions.
+- Salutation: use the greeting in the bidder's profile. If none is set, `Howdy,` with the comma is a fine default.
 - No em dashes. Use commas, periods, or line breaks instead.
 - Short to medium sentences. Fragments are fine.
 - No bullet lists in short proposals. Bullets can work in long proposals for the plan section only.

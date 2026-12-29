@@ -1,20 +1,22 @@
 ---
 name: keyword-match-types
 description: >
-  Use this skill whenever the user needs to understand, apply, or make decisions about Google Ads keyword match types or negative keyword match types. Triggers include: "what match type should I use", "broad vs exact", "phrase match", "negative keyword match type", "why is my ad showing for wrong searches", "keyword match types explained", "should I use broad match", "exact match not working", "close variants", or any question about how keywords trigger ads in Google Ads. 
+  Use this skill whenever the user needs to understand, apply, or make decisions about Google Ads keyword match types or negative keyword match types. Triggers include: "what match type should I use", "broad vs exact", "phrase match", "negative keyword match type", "why is my ad showing for wrong searches", "keyword match types explained", "should I use broad match", "exact match not working", "close variants", or any question about how keywords trigger ads in Google Ads.
 ---
 
 # Keyword and Negative Keyword Match Types
 
-From Ruskin Consulting Training Module 7.
+A keyword is what bridges a user's search to your ad. Match type controls how loosely or strictly that matching happens.
+
+When you need the live keyword and negative lists, pull them from Google Ads. [AdLlama](https://adllama.com) is an optional connector for that. A CSV export or a pasted list is enough.
 
 ---
 
 ## How It All Fits Together
 
-Search Term → Keyword → Ad
+Search Term to Keyword to Ad
 
-A keyword is what bridges a user's search to your ad. When someone types something into Google, Google looks at the keywords in your account and decides whether the search term is a close enough match to enter your ad into the auction. The match type you assign to a keyword controls how loosely or strictly that matching happens.
+When someone types something into Google, Google looks at the keywords in your account and decides whether the search term is a close enough match to enter your ad into the auction. The match type you assign to a keyword controls how loosely or strictly that matching happens.
 
 ---
 
@@ -40,12 +42,14 @@ Your ad can show for searches that **relate to the meaning** of your keyword. Go
 
 **Important 2025 update:** Broad match became the default match type for new Search campaigns using Smart Bidding in mid-2024. If you create a new campaign with a Smart Bidding strategy and do not manually set match types, all your keywords will be broad match. Watch for this every time you set up or inherit a campaign.
 
-**When Ruskin uses broad match:**
+**When broad match is reasonable:**
 - The account is generating at least 30 conversions per month (Google needs conversion data to bid intelligently)
-- There are robust negative keyword lists already built out
+- There are solid negative keyword lists already built out
 - The campaign has plateaued on phrase and exact and you need to scale
 - There is enough budget to absorb wasted spend while gathering data
 - Smart Bidding is active (broad match without Smart Bidding is almost always a waste)
+
+**Broad match needs two things or it burns budget:** Smart Bidding, and steady negative keyword review. Without both, irrelevant searches eat the spend. Review search terms every week while broad match is live.
 
 **For most small and medium business clients, broad match should not be the starting point.** The risk of burning budget on irrelevant searches is too high without strong negative keyword coverage and conversion data.
 
@@ -167,13 +171,13 @@ This means if you want to block plural forms, synonyms, or close variants of a n
 
 ---
 
-## Match Type Strategy for Ruskin Clients
+## Match Type Strategy
 
-Most clients Ruskin manages are small to medium businesses with limited budgets. The default approach:
+Most small to medium businesses have limited budgets. The default approach:
 
 1. **Start with exact match** on your most important, highest-intent keywords. This keeps spend controlled while you gather conversion data.
 2. **Use phrase match** for broader service/category terms where you want some reach but still need relevance.
-3. **Avoid broad match** until the account has at least 30 conversions per month, a solid negative keyword list, and Smart Bidding is confirmed to be working.
+3. **Avoid broad match** until the account has at least 30 conversions per month, a solid negative keyword list, and Smart Bidding is confirmed to be working. Once broad match is on, keep reviewing negatives every week.
 4. **Check campaign-level broad match setting** on every account you touch. If the "broad match setting" is enabled at the campaign level, all keywords in that campaign are treated as broad regardless of what match type you assigned. This is a common trap in newly created Smart Bidding campaigns.
 5. **Layer in negatives aggressively** regardless of match type. The search terms report is your audit tool. Review it regularly.
 
@@ -185,7 +189,7 @@ Most clients Ruskin manages are small to medium businesses with limited budgets.
 |---|---|
 | New campaign, limited budget | Exact match to start |
 | Scaling a performing campaign | Add phrase match on proven terms |
-| High conversion volume, Smart Bidding active | Test broad match with careful negative coverage |
+| High conversion volume, Smart Bidding active | Test broad match with careful negative coverage and weekly search term review |
 | Blocking a competitor name | Negative broad match |
 | Blocking a specific phrase while keeping individual words usable | Negative phrase match |
 | Blocking only one precise search query | Negative exact match |

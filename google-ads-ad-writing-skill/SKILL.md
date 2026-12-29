@@ -6,13 +6,15 @@ description: >
 
 # Google Ads Ad Writing Skill
 
-This skill encodes Ruskin Consulting's internal standards for writing high-performing Google Search Ads. Follow these rules precisely every time ad copy is written or reviewed.
+These are agency copy standards for writing high-performing Google Search Ads. Follow these rules every time ad copy is written or reviewed.
+
+If you need the current ads, keywords, or disapproval reasons, pull them from Google Ads. [AdLlama](https://adllama.com) is an optional way to get that data. A pasted ad or a CSV export works too.
 
 ---
 
 ## Ad Structure (Responsive Search Ads)
 
-Every RSA requires exactly **15 headlines** (30 characters max each) and **4 descriptions** (90 characters max each). Google uses machine learning to test combinations, so more variety across headlines and descriptions leads to better performance. Always write the full set - never fewer.
+Every RSA requires exactly **15 headlines** (30 characters max each) and **4 descriptions** (90 characters max each). Google uses machine learning to test combinations, so more variety across headlines and descriptions leads to better performance. Always write the full set. Never fewer.
 
 | Field | Quantity | Character Limit |
 |---|---|---|
@@ -30,11 +32,11 @@ Every ad must answer these three questions in order:
 ### 1. Match the Search Term (Headline 1)
 The user needs to know immediately that you have what they are searching for. Headline 1 should mirror or closely reflect the search term, plus optionally layer in a small qualifier ("Best", "Top-Rated", "#1", "Local").
 
-- Search term: "dentist in manhattan" → Headline 1: `#1 Dentist in Manhattan` (25 chars)
-- Search term: "home water damage" → Headline 1: `Do You Have Home Water Damage?` (30 chars)
-- Search term: "wedding announcement cards" → Headline 1: `Wedding Announcement Cards` (26 chars)
+- Search term: "dentist in manhattan". Headline 1: `#1 Dentist in Manhattan` (25 chars)
+- Search term: "home water damage". Headline 1: `Do You Have Home Water Damage?` (30 chars)
+- Search term: "wedding announcement cards". Headline 1: `Wedding Announcement Cards` (26 chars)
 
-### 2. Unique Value Propositions (Headlines 2–3 + Descriptions)
+### 2. Unique Value Propositions (Headlines 2-3 + Descriptions)
 After matching the search term, the ad must answer: "Why should I choose you over everyone else?"
 
 **Good UVPs are specific and business-specific.** Ask: could McDonald's, Apple, or any other company in a different industry say the same thing? If yes, it is NOT a unique value proposition.
@@ -64,7 +66,7 @@ Good CTAs:
 - "Call Today for a Free Consultation!"
 - "Order Online Today!"
 - "Schedule an Appointment Today!"
-- "Get a Free Quote - Call Now!"
+- "Get a Free Quote. Call Now!"
 - "Request a Demo Today!"
 
 The CTA should end with a single exclamation mark (`!`). Only one `!` per description.
@@ -76,20 +78,38 @@ The CTA should end with a single exclamation mark (`!`). Only one `!` per descri
 Use this logical structure to ensure every ad flows correctly:
 
 - **p** (Headline 1) = Status quo / what the user is searching for
-- **p → q** (Headline 2, Description) = Why you are the best choice (UVPs)
-- **∴ q** (End of Description) = What the user should do (CTA)
+- **p to q** (Headline 2, Description) = Why you are the best choice (UVPs)
+- **Therefore q** (End of Description) = What the user should do (CTA)
 
 ---
 
 ## Grammar Standards
 
-All ad copy must follow the grammar rules defined in the **Grammar Writing Skill** (`grammar-skill/grammar-writing.md`). Apply those rules to every headline and description you write or review. Key points relevant to ad copy:
+All ad copy must follow the grammar rules defined in the **Grammar Writing Skill** (`grammar-skill/SKILL.md`). Apply those rules to every headline and description you write or review. Key points relevant to ad copy:
 
 - No em dashes. Use a comma or rewrite the phrase.
 - Avoid AI-isms ("seamless", "innovative", "unlock", "elevate", etc.). Write like a person.
 - Use correct punctuation: only one `!` per description, no `!` in headlines.
 - Check commonly confused words (their/they're, its/it's, affect/effect, etc.).
 - Numbers under 10 are written out in full copy, but numerals are acceptable in short headlines where space is limited.
+
+---
+
+## Policy-Safe Wording for Restricted Topics
+
+Disapprovals for prescription drugs, healthcare claims, and government documents show up often. Write around the policy instead of hoping review will miss it.
+
+| Topic | Do not write | Write instead |
+|---|---|---|
+| Prescription drugs | Drug names, "buy [drug] online", dosage claims | The clinic, the consult, or the condition in plain language the policy allows |
+| Healthcare outcomes | "Cure", "guaranteed results", before-and-after promises | The service, the visit, and a factual offer |
+| Government documents | "Get your passport/visa/green card here" as if you are the agency | Document prep help, appointment help, or translation, if that is what the business actually does |
+| Superlatives you cannot prove | "#1 in the US" with no source | A specific, sourced claim, or drop the ranking |
+| Trademarked competitor names | Competitor brand in the headline when you are not authorized | The category ("compare dental implant options") |
+
+If an ad is already disapproved, read the policy reason before rewriting. A new headline that repeats the same claim will get disapproved again.
+
+When the landing page is down or the form is broken, fix the destination first. Google will disapprove ads for DESTINATION_NOT_WORKING even when the copy is clean.
 
 ---
 
@@ -171,6 +191,8 @@ When asked to review or critique existing ad copy, evaluate against each of the 
 4. Are character limits respected?
 5. Are any disapproval triggers present (ALL CAPS, multiple `!`, etc.)?
 6. Are value propositions verifiable (not invented)?
+7. Does the copy stay inside policy for restricted topics?
+8. Does the final URL load and match the offer?
 
 Output a structured review: what works, what should change, and a revised version.
 

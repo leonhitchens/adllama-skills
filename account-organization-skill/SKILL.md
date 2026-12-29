@@ -6,7 +6,9 @@ description: >
 
 # Account Organization
 
-From Ruskin Consulting Training Module 13.
+A common agency approach is to organize the account so every search term has one home, and so campaigns and ad groups do not bid against each other.
+
+Pull the current campaign, ad group, keyword, and negative lists from Google Ads. [AdLlama](https://adllama.com) is an optional way to get that data. A CSV export or a pasted table works too.
 
 ---
 
@@ -44,7 +46,7 @@ If you need different budgets, locations, languages, or networks, those require 
 
 ## The Noun/Adjective Strategy
 
-The core account structure method at Ruskin. Every account is built this way unless the client's website structure dictates otherwise.
+This is the default structure unless the client's website dictates otherwise.
 
 - **Campaigns = Nouns** (the main thing being advertised)
 - **Ad Groups = Adjectives** (specific ways to describe or find that noun)
@@ -179,6 +181,21 @@ This shows a complete account with both campaign and ad group level negatives ap
 
 ---
 
+## Ads and Assets in Each Ad Group
+
+Structure is not finished when keywords sit in the right place. Each ad group also needs enough ad copy and assets to compete.
+
+Flag any ad group that has:
+- Fewer than 8 to 10 headlines on its RSA (the standard is 15)
+- Fewer than 3 descriptions (the standard is 4)
+- No sitelinks, callouts, or structured snippets at the campaign or account level
+- Ads that all point at the homepage instead of the matching landing page
+- Only one live ad, so there is nothing to test against
+
+Thin ad groups waste the structure work. Google has less to test, Ad Relevance suffers, and Quality Score stays low.
+
+---
+
 ## Step-by-Step Setup Checklist
 
 Follow this order every time you build or reorganize an account:
@@ -195,3 +212,4 @@ Follow this order every time you build or reorganize an account:
 - [ ] Add negative keywords at the campaign level to block higher-priority campaign terms
 - [ ] Add negative keywords at the ad group level to block higher-priority ad group terms
 - [ ] Verify every search term can only match one and only one ad group
+- [ ] Flag ad groups with too few headlines, descriptions, or assets

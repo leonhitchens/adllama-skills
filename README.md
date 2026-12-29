@@ -1,76 +1,141 @@
-# Marketing Boost Skills
+# AdLlama Skills
 
-A collection of Claude Code skills built for marketing and advertising work. These skills encode internal processes, copywriting standards, and workflows used across my consulting and media projects.
+Marketing and advertising skills for Claude, Cursor, ChatGPT, and other AI assistants. Each skill is a folder with a `SKILL.md` file that tells the assistant when to use it and how to do the work.
 
----
+These skills were built by [Leon Hitchens](https://leonhitchens.com) and [Ruskin Consulting](https://ruskinconsulting.com). They started as internal process docs for client work and are now written so any freelancer, in-house marketer, or agency can use them.
 
-## About Leon Hitchens
-
-I'm Leon Hitchens — a digital marketer, media producer, and entrepreneur. I run a small portfolio of businesses focused on marketing strategy, content, and web development.
-
-- **[Ruskin Consulting](https://ruskinconsulting.com)** — My marketing consultancy. We help businesses grow through Google Ads, SEO, content strategy, and paid media management. These Claude Code skills are built around the internal standards and processes we use for client work.
-
-- **[The Boost](https://theboost.fm)** — A podcast and media project covering marketing, business, and entrepreneurship. Focused on practical advice for small business owners and marketers.
-
-- **[WP Creative House](https://wpcreativehouse.com)** — A WordPress design and development studio. We build fast, clean websites for small businesses and professionals.
-
-- **[Leon Hitchens](https://leonhitchens.com)** — My personal site. Writing, thoughts, and updates on what I'm working on.
+Recommended product: [AdLlama](https://adllama.com).
 
 ---
 
-## About This Repository
+## About the authors
 
-This repo stores Claude Code skills that automate and standardize marketing work. Each skill lives in its own folder and is written as a Markdown file with a YAML frontmatter block that tells Claude when and how to use it.
+**Leon Hitchens** is a digital marketer and the co-founder of Ruskin Consulting. He works on Google Ads, SEO, websites, and content.
 
-### Skills
+**Ruskin Consulting** is a marketing consultancy. The team helps businesses grow through paid media, SEO, content, and web work. These skills come from that client work.
+
+---
+
+## Recommended tools
+
+Every skill works with any stack. If a connector is missing, export a CSV, paste a table, or drop in a transcript. The skill will still run.
+
+Two tools are optional and recommended when they fit the job:
+
+- **[AdLlama](https://adllama.com)** for Google Ads, Microsoft Ads, search-term cleanup, negative keyword review, and reporting. AdLlama connects those accounts to Claude or ChatGPT so the assistant can read live data instead of waiting on a pasted export.
+- **Timeglass** for call recording and meeting notes. Older calls may still live in Fathom. Either source works. Paste the transcript if you do not have a connector.
+
+Other common sources, all optional:
+
+| Need | Typical source | Fallback |
+|---|---|---|
+| Google Ads or Microsoft Ads | AdLlama, or the ads platform UI | CSV export or a pasted table |
+| GA4 | GA4 UI or a GA4 connector | CSV export or a pasted report |
+| Search Console | Search Console UI or a connector | CSV export |
+| Keyword and competitor data | Ahrefs, Semrush, or Keyword Planner | Search Console queries, a manual Google search, or a pasted list |
+| Project notes and completed work | Basecamp, Asana, Teamwork, or a task list | Client notes, email, or a pasted list |
+| Call notes and recordings | Timeglass | Transcript paste. Older calls may be in Fathom. |
+| Website and tracking checks | Browser, PageSpeed Insights, GTM preview | Screenshots or a pasted QA note |
+
+You do not need to rename tools inside the skill files. Each skill describes the data it needs and how to proceed when a tool is missing.
+
+---
+
+## Install
+
+Clone the repo:
+
+```bash
+git clone https://github.com/leonhitchens/adllama-skills.git
+```
+
+Until the GitHub rename is done, the old URL still works and redirects:
+
+```bash
+git clone https://github.com/leonhitchens/marketing-boost-skills.git
+```
+
+Then copy the skill folders into the skills directory your assistant uses.
+
+**Claude Code:** copy the folders into `~/.claude/skills/` (personal) or `.claude/skills/` in a project.
+
+**Cursor:** copy the folders into `.cursor/skills/` in the project, or into your user skills folder if you keep skills globally.
+
+**Other assistants:** any tool that loads Agent Skills can read a folder whose main file is `SKILL.md` with YAML frontmatter (`name` and `description`).
+
+Each skill folder is self-contained. You can install one skill or all 26.
+
+---
+
+## Skills
+
+### Paid ads
 
 | Skill | Folder | Description |
 |---|---|---|
-| Account Check-In (ASH) | `account-checkin-ash-skill/` | Initial Google Ads account onboarding and top-to-bottom audit following the ASH framework (Account Settings and History) — use for new clients or accounts not reviewed in over a year. |
-| Account Check-In (Weekly ACE) | `account-checkin-weekly-skill/` | Recurring weekly Google Ads check-in following the ACE framework (Account, Competition, Edits and Expansion) — covers billing pacing, search terms, impression share, quality scores, ads, competitors, and GA4. |
-| Account Organization | `account-organization-skill/` | Structures, organizes, and audits Google Ads accounts — campaign and ad group layout, keyword segmentation, and preventing ad groups from competing against each other. |
-| Ad Optimization | `ad-optimization-skill/` | Optimizes Google Ads by evaluating Quality Score, Ad Rank, and RSA copy strategy — uses the 3-factor framework (impressions, position, 2-click test) to decide which ads to pause and what to write next. |
-| Google Ads Ad Writing | `google-ads-ad-writing-skill/` | Writes and reviews Google Search Ads (RSAs) following Ruskin Consulting's internal copy standards — 15 headlines, 4 descriptions, UVP framework, and disapproval rules. |
-| Grammar | `grammar-skill/` | Checks, corrects, and improves written content against Ruskin Consulting's grammar standards — applies to ad copy, client emails, reports, proposals, and any other written deliverable. |
-| Keyword Match Types | `keyword-match-types-skill/` | Explains and applies Google Ads keyword match types and negative match types — broad, phrase, exact, close variants, and guidance on which match type to use in a given situation. |
-| Keyword Research | `keyword-research-skill/` | Builds keyword lists for Google Ads and SEO campaigns using competitor research and intent analysis — uses the Ahrefs MCP connector when available. |
-| Search Terms | `search-terms-skill/` | Evaluates and categorizes Google Ads search terms — deciding whether to add a keyword, add a negative, move to another ad group, or take no action. |
-| Landing Pages | `landing-pages-skill/` | Builds and audits standalone campaign landing pages — covers page types, the 15-second rule, headline formulas, CTA guidelines, social proof placement, message match, page speed, and thank-you page requirements. |
-| Website Design | `website-design-skill/` | Evaluates and improves client websites against the 20 components of a high-converting site — covers color scheme, Core Web Vitals, mobile-first evaluation, schema markup, and a full audit checklist for technical, content, SEO, and ad campaign readiness. |
-| SEO Blog Writing | `seo-blog-writing-skill/` | Researches, outlines, and writes SEO blog posts following the Ruskin Consulting Blog Writing SOP — runs four sequential steps (context, keyword research, outline, write), uses Ahrefs for keyword and competitor research, and delivers a styled .docx file formatted with the client's brand colors ready to paste into WordPress. |
-| Video Content Production | `video-content-production-skill/` | Turns a raw video transcript into a complete publishing and promotion package for The Boost Network's three shows (The Social Ledger, The Marketing Boost, Beyond Giving) — produces YouTube titles, description, chapters, thumbnail concept, show notes, platform-specific social posts for YouTube Community, X, Facebook, LinkedIn, and Instagram, an email newsletter blurb, and key quotes for graphics. |
-| LinkedIn Post Writing | `linkedin-post-writing-skill/` | Writes, drafts, reviews, and improves LinkedIn posts, polls, and short articles in Leon Hitchens' personal-brand voice using the WunderContent system from his LinkedIn Activator Playbook — covers the two audience personas (Ex-Corporate John, Startup Corey), the four content tracks, hook/story/CTA anatomy, the anti-Leon edit rules, and ships ready-to-paste posts. Includes reference banks of post ideas, polls, real Leon stories, and deep persona/voice detail. |
+| Account Check-In (ASH) | `account-checkin-ash-skill/` | First-time Google Ads onboarding audit using the ASH framework (Account Settings and History). Use for a new client or an account that has not been reviewed in about a year. |
+| Account Check-In (Weekly ACE) | `account-checkin-weekly-skill/` | Weekly Google Ads check-in using the ACE framework (Account, Competition, Edits and Expansion). Covers pacing, search terms, impression share, Quality Score, ads, competitors, and GA4. |
+| Google Ads Health Check | `google-ads-health-check-skill/` | Fast recurring scan for tracking breaks, disapprovals, spend spikes or drops, wasted spend, and recommendations that need a human look. |
+| Budget Pacing | `budget-pacing-skill/` | Mid-month and end-of-month pacing check. Daily run-rate math, underspend and overspend flags, and safe adjustment recommendations. |
+| Account Organization | `account-organization-skill/` | Campaign and ad group structure, keyword placement, and negatives that stop ad groups from competing with each other. |
+| Keyword Match Types | `keyword-match-types-skill/` | Broad, phrase, and exact match, plus negative match types, close variants, and when to use each. |
+| Keyword Research | `keyword-research-skill/` | Keyword lists for Google Ads and SEO from the client site, competitor research, and intent. Ahrefs is the main example, with Keyword Planner and Search Console as fallbacks. |
+| Search Terms | `search-terms-skill/` | Review search terms and choose one of four actions: add a keyword, add a negative, move the term, or do nothing. Includes bulk theme review. |
+| Negative Keyword Cleanup | `negative-keyword-cleanup-skill/` | Bulk review of negative keywords: match types, redundant or conflicting negatives, and a safe approval step before any change. |
+| Ad Optimization | `ad-optimization-skill/` | Quality Score, Ad Rank, and RSA testing. Uses impressions, position, and the 2-click test before pausing an ad. |
+| Google Ads Ad Writing | `google-ads-ad-writing-skill/` | RSA copy: 15 headlines, 4 descriptions, unique value propositions, CTAs, and policy-safe wording. |
+
+### Tracking and reporting
+
+| Skill | Folder | Description |
+|---|---|---|
+| GA4 and GTM Audit | `ga4-gtm-audit-skill/` | Practical tracking audit for GA4 and Google Tag Manager: tag firing, key events, Consent Mode v2, duplicate tags, WooCommerce and form events, and a QA checklist. |
+| Monthly Reporting | `monthly-reporting-skill/` | Monthly Google Ads client report: work done, metrics with month-over-month change, GA4, campaign breakdown, and next steps. |
+| Monthly Report QA | `monthly-report-qa-skill/` | Checklist for a finished monthly report against source data: numbers, date ranges, MoM and YoY percentages, client name, and PDF layout. |
+
+### SEO, web, and content
+
+| Skill | Folder | Description |
+|---|---|---|
+| SEO Check-In | `seo-checkin-skill/` | Bi-weekly SEO review: rankings, Search Console, organic traffic, technical health, competitors, and AI search visibility. |
+| SEO Blog Writing | `seo-blog-writing-skill/` | Research, outline, and write an SEO blog post in four steps. Keyword research uses Ahrefs when available, with fallbacks. A styled `.docx` is optional. |
+| Landing Pages | `landing-pages-skill/` | Build and audit a campaign landing page: message match, CTA, forms, speed, thank-you page, and conversion tracking. |
+| Website Design | `website-design-skill/` | Audit a site against 20 components of a high-converting website, plus Core Web Vitals, schema, and basic WordPress upkeep. |
+| WordPress Plugin Updates | `wordpress-plugin-updates-skill/` | Safe maintenance routine: back up, update one site at a time, update core frameworks before add-ons, verify the site loads, and log what changed. |
+| Grammar | `grammar-skill/` | Grammar and style rules for any written deliverable, including the rules for sounding like a person. |
+| LinkedIn Post Writing | `linkedin-post-writing-skill/` | Write, draft, or review LinkedIn posts, polls, and short articles in the user's own voice. Personal examples live in `examples/`. |
+| Video Content Production | `video-content-production-skill/` | Turn a video, webinar, or meeting transcript into titles, descriptions, chapters, show notes, and social posts. Show-specific examples live in `examples/`. |
+
+### Clients and sales
+
+| Skill | Folder | Description |
+|---|---|---|
+| Client Research | `client-research-skill/` | Pre-call and pre-proposal research: business stage, past vendors, ad and site footprint, pain points, and a tailored opener. |
+| Call Notes to Tasks | `call-notes-to-tasks-skill/` | Turn a client call recording or transcript into a short summary and draft follow-up tasks with owners and due dates. Draft only until approved. |
+| Client Email Replies | `client-email-replies-skill/` | Draft plain-language replies to client emails about reports, website changes, and ad questions. Draft only. Never send without approval. |
+| Upwork Job Application | `upwork-job-application-skill/` | Screen an Upwork job, draft a proposal, and handle the client chat: booking, rate pushback, proof requests, and follow-up. Personal profiles live in `examples/`. |
 
 ---
 
-## MCP Servers
+## How skills work
 
-Several skills in this repo call external tools through MCP (Model Context Protocol) servers. Here is what each one is, whether it is publicly available, and what you need to do if you want to use these skills yourself.
+Each `SKILL.md` file starts with YAML frontmatter:
 
-### Ahrefs
+```yaml
+---
+name: skill-name
+description: When the assistant should load this skill.
+---
+```
 
-The Ahrefs MCP is used in the keyword research and competitor research steps. Ahrefs provides an official MCP server that anyone with an Ahrefs subscription can connect. See the [Ahrefs MCP documentation](https://ahrefs.com/mcp) for setup instructions.
+The assistant reads `description` to decide when to use the skill. The body holds the steps, checks, and output format.
 
-Skills that use Ahrefs: `keyword-research`, `account-checkin-weekly` (Step 8: Competitor Research).
+To add a skill, create a new folder and a `SKILL.md` file with the same frontmatter pattern.
 
-### Google Ads and Google Analytics (MCP Master Server)
-
-Skills reference a server called `MCP MASTER SERVER` for all Google Ads queries (via Google Ads API / GAQL) and Google Analytics 4 data. This is an internal server used at Ruskin Consulting and is not publicly available.
-
-If you want to use these skills with your own setup, you will need to connect your own Google Ads and GA4 MCP servers and update the tool references in each skill file to match your server name and tool names.
-
-**Community MCP servers to get you started:**
-
-- [Google Ads MCP Server](https://github.com/cohnen/mcp-google-ads) — A community MCP server for querying Google Ads via GAQL. Covers campaigns, keywords, search terms, and performance metrics.
-- [GA4 MCP Server](https://github.com/kilimanjaro2/google-analytics-mcp) — A community MCP server for querying Google Analytics 4 data including traffic, conversions, and sources.
-- [MCP Servers (official directory)](https://github.com/modelcontextprotocol/servers) — The official Model Context Protocol repository listing available servers and the protocol specification.
-
-Once you have your own servers running, find every instance of `MCP MASTER SERVER:gads_search`, `MCP MASTER SERVER:ga4_overview`, and `MCP MASTER SERVER:ga4_sources` in the skill files and replace them with the correct tool names from your own setup.
+Personal or agency-specific material belongs in an `examples/` folder inside the skill, not in the main instructions.
 
 ---
 
-## How Skills Work
+## Writing standard
 
-Each skill file is a Markdown document with a `name`, `description`, and body. Claude Code reads the `description` field to decide when to invoke the skill automatically. The body contains the rules, frameworks, and output formats Claude follows when the skill is active.
-
-To add a new skill, create a new folder and `.md` file following the same structure as the existing skills.
+When a skill produces client-facing copy, follow `grammar-skill/SKILL.md`. That includes no em dashes, no chatbot filler, and plain sentences a person would actually say.

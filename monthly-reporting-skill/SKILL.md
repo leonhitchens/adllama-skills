@@ -1,24 +1,29 @@
 ---
 name: monthly-reporting
 description: >
-  Use this skill whenever the user needs to write, draft, or produce a monthly report for a Google Ads client. Triggers include: "write the monthly report for", "draft the report for", "monthly report for [client]", "write up the results for", "what should I put in the report", "summarize this month's performance", or any request to produce a client-facing performance update. Uses Basecamp to pull completed work, MCP Master Server for Google Ads and GA4 data, and connects work done to metric improvements to tell a coherent story.
+  Use this skill whenever the user needs to write, draft, or produce a monthly report for a Google Ads client. Triggers include: "write the monthly report for", "draft the report for", "monthly report for [client]", "write up the results for", "what should I put in the report", "summarize this month's performance", or any request to produce a client-facing performance update. Pull completed work from your project management tool or task list, pull Google Ads and GA4 data, and connect work done to metric improvements to tell a coherent story.
 ---
 
 # Monthly Reporting
 
-From Ruskin Consulting Training Module 19.
-
----
-
-## The Purpose of a Monthly Report
-
-A monthly report is how Ruskin communicates to clients that we are professionals who are extremely good at our jobs and that we care about their results. The report should make the client feel confident they are in expert hands.
-
-Write every report from the position of the expert. You are the captain of the ship. Tell the client what happened, why it matters, and what comes next. Do not just dump numbers. Tell a story.
+A monthly report shows the client what happened, why it matters, and what comes next. Write every report from the position of the expert. Tell a story. Do not just dump numbers.
 
 The report has two jobs:
 1. Show the results of the work done this month
 2. Explain what comes next and why
+
+---
+
+## Data sources
+
+| Need | Preferred | Fallback |
+|---|---|---|
+| Completed work this month | Your project management tool or task list (Basecamp, Asana, Teamwork) | Email, call notes, or a pasted list |
+| Google Ads metrics | [AdLlama](https://adllama.com) or a Google Ads connector | CSV export or a pasted table |
+| GA4 metrics | GA4 connector | GA4 export or a pasted report |
+| Charts and summaries | AdLlama report builder | Spreadsheet charts or a written summary |
+
+AdLlama is optional. Its report builder is useful for charts and summaries when you want the numbers and the narrative in one place.
 
 ---
 
@@ -66,11 +71,11 @@ Know these by heart. They are the foundation of every report and every optimizat
 
 ---
 
-## Step 1: Pull Completed Work from Basecamp
+## Step 1: Pull Completed Work
 
 Before pulling any data, get the list of work completed this month for the client. This is what the report is built around. Work done connects directly to metric changes.
 
-Use `Basecamp Railway:search_projects` to find the client's project, then `Basecamp Railway:get_project_tasks` with `status: completed` and date filters for the reporting month to pull all completed tasks.
+Use your project management tool or task list. Filter to completed tasks in the reporting month. If there is no tool, ask the user for the list or pull it from call notes.
 
 **Task-to-metric connections:**
 
@@ -93,46 +98,25 @@ Every major task completed should connect to at least one metric improvement in 
 
 ## Step 2: Pull Google Ads Performance Data
 
-Use `Google Ads MCP:search` to pull the current month's performance and the prior month for comparison.
+Pull the current month's performance and the prior month for comparison. Also pull the same month last year when the account has that history.
 
-**Campaign-level overview query:**
+**Campaign-level overview fields:**
 
-```
-resource: campaign
-fields: [
-  campaign.name,
-  metrics.clicks,
-  metrics.impressions,
-  metrics.ctr,
-  metrics.average_cpc,
-  metrics.cost_micros,
-  metrics.conversions,
-  metrics.cost_per_conversion,
-  metrics.conversions_from_interactions_rate,
-  metrics.search_impression_share,
-  metrics.search_rank_lost_impression_share,
-  metrics.search_budget_lost_impression_share,
-  metrics.search_top_impression_share,
-  metrics.search_absolute_top_impression_share
-]
-conditions: [
-  "segments.date DURING LAST_MONTH"
-]
-```
+- Campaign name
+- Clicks, impressions, CTR, average CPC, cost
+- Conversions, cost per conversion, conversion rate
+- Search impression share, lost IS (rank), lost IS (budget)
+- Search top impression share, absolute top impression share
 
-Note: `metrics.cost_micros` is in micros (divide by 1,000,000 for dollars). `metrics.average_cpc` is also in micros.
+Note: cost and average CPC from the API are often in micros (divide by 1,000,000 for dollars). CSV exports from the UI are usually already in currency.
 
-Run the same query with `DURING THIS_MONTH` for current period if reporting mid-month, or compare LAST_MONTH to the month before by using date range conditions.
-
-**Always compare month over month.** Every metric should be shown as: this month vs. last month, with the delta and whether it improved or declined.
+**Always compare month over month.** Every metric should be shown as: this month vs. last month, with the delta and whether it improved or declined. Add year-over-year when the data exists.
 
 ---
 
 ## Step 3: Pull GA4 Data for Website Performance
 
-Use `Google Analytics MCP:ga4_overview` for overall site traffic and engagement metrics. Set `startDate` and `endDate` to the reporting month.
-
-Use `Google Analytics MCP:ga4_sources` to isolate paid search traffic specifically, so you can attribute website behavior to Google Ads visitors rather than all traffic sources combined.
+Pull overall site traffic and engagement metrics for the reporting month. Isolate paid search traffic so you can attribute website behavior to Google Ads visitors rather than all traffic sources combined.
 
 Key metrics to pull:
 - Sessions
@@ -141,6 +125,7 @@ Key metrics to pull:
 - Pages per session
 - Average session duration
 - % New sessions
+- Key events / conversions from paid search
 
 Compare to the prior month to show trajectory.
 
@@ -150,27 +135,27 @@ Compare to the prior month to show trajectory.
 
 ### Report Structure
 
+Match this format unless the client already has a template:
+
 **1. Summary (2-3 sentences)**
 One paragraph that captures the overall story of the month. Did performance improve, hold steady, or decline? What was the most significant thing that happened?
 
-**2. Work Completed This Month**
-List the tasks completed from Basecamp. For each major task, connect it to the metric it was designed to improve.
+**2. Google Ads metrics with month-over-month change**
+Lead with conversions, CPA, and conversion rate. Then clicks, cost, CTR, and impression share. Show this month, last month, and the change.
+
+**3. GA4 metrics**
+Paid search sessions, engagement, and conversions. Note any tracking issues.
+
+**4. Campaign breakdown**
+Each live campaign: spend, conversions, CPA, and a one-line read.
+
+**5. Work Completed This Month**
+List the tasks completed. For each major task, connect it to the metric it was designed to improve.
 
 Example: "This month we rewrote all ads in the Implants campaign with new headlines targeting high-intent search terms. This was designed to improve CTR and Ad Relevance for that campaign."
 
-**3. Performance Results**
-Present the 14 core metrics with month-over-month comparison. Group them:
-- Paid Search Performance (Clicks, Impressions, CTR, Avg. CPC, Cost)
-- Conversions (Conversions, CPA, Conversion Rate)
-- Competitive Position (Impression Share, Lost IS Rank, Lost IS Budget)
-- Website Engagement (Bounce Rate, Pages/Session, Session Duration)
-
-For each metric, state whether it improved or declined and by how much. Connect improvements back to the work done where possible.
-
-Example: "CTR in the Implants campaign increased from 4.2% to 6.8% month over month. This aligns with the ad rewrite completed in the first week of the month."
-
-**4. What We Are Working on Next**
-Tell the client what is coming next and why. Be specific. This shows you have a plan and are managing their account proactively.
+**6. What We Are Working on Next**
+Tell the client what is coming next and why. Be specific.
 
 Example: "Next month we will focus on expanding the Cleaning campaign with 3 new ad groups targeting teeth whitening search terms. We will also review search terms to remove any non-converting traffic that has accumulated over the past 60 days."
 
@@ -194,6 +179,19 @@ These rules apply to every report, every time.
 
 ---
 
+## Step 5: QA Before Sending
+
+Before the report goes to the client, check it against the source data. Use the monthly-report-qa skill for the full checklist. At minimum:
+
+- [ ] Every number matches the source export
+- [ ] Date ranges are the reporting month, not a rolling 30 days unless that was requested
+- [ ] Month-over-month percentages are calculated correctly
+- [ ] Year-over-year percentages are correct when included
+- [ ] Client name is correct on every page
+- [ ] PDF has no blank pages, cut-off charts, or broken tables
+
+---
+
 ## Metric Benchmarks (General Reference)
 
 Use these as rough guides when explaining to a client whether a number is good or bad. Every industry and account differs, but these are reasonable starting points.
@@ -210,10 +208,9 @@ Use these as rough guides when explaining to a client whether a number is good o
 
 ## Quick Tool Reference
 
-| Task | Tool | Notes |
+| Task | Source | Notes |
 |---|---|---|
-| Find client Basecamp project | `Basecamp Railway:search_projects` | Search by name and domain |
-| Pull completed tasks | `Basecamp Railway:get_project_tasks` | status: completed, date range |
-| Pull Google Ads metrics | `Google Ads MCP:search` | Requires `customer_id`. Use `orderings` not `order_by` |
-| Pull GA4 overview | `Google Analytics MCP:ga4_overview` | Requires `propertyId` |
-| Pull GA4 traffic by channel | `Google Analytics MCP:ga4_sources` | Requires `propertyId` |
+| Completed tasks | Project management tool or task list | Filter to the reporting month |
+| Google Ads metrics | AdLlama, connector, or CSV | Confirm currency, not micros |
+| GA4 overview | GA4 connector or export | Same date range as Ads |
+| Charts | AdLlama report builder or a spreadsheet | Optional |

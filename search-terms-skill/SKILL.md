@@ -1,12 +1,24 @@
 ---
 name: search-terms
 description: >
-  Use this skill whenever the user needs to evaluate, categorize, or act on Google Ads search terms. Triggers include: "review these search terms", "are these search terms good or bad?", "should I add or block this keyword?", "what do I do with this search term?", "add negative keywords", "clean up search terms", "search term analysis", "keyword decisions", or any time a list of search terms needs to be reviewed and actioned. Also use when the user is deciding whether to add a keyword, add a negative keyword, move a search term to another ad group, or do nothing. This skill applies to any Google Ads account, not just Ruskin Consulting clients.
+  Use this skill whenever the user needs to evaluate, categorize, or act on Google Ads or Microsoft Ads search terms. Triggers include: "review these search terms", "are these search terms good or bad?", "should I add or block this keyword?", "what do I do with this search term?", "add negative keywords", "clean up search terms", "search term analysis", "keyword decisions", or any time a list of search terms needs to be reviewed and actioned. Also use when the user is deciding whether to add a keyword, add a negative keyword, move a search term to another ad group, or do nothing. This skill applies to any ads account.
 ---
 
 # Search Terms Skill
 
-This skill is built on the search term evaluation standards developed by Ruskin Consulting in Training Modules 5 and 8. The framework applies to any Google Ads account. Search terms must be done flawlessly every single time.
+Search terms must be done carefully every single time. The framework applies to any Google Ads or Microsoft Ads account.
+
+---
+
+## Data sources
+
+| Need | Preferred | Fallback |
+|---|---|---|
+| Search terms with clicks, cost, conversions | [AdLlama](https://adllama.com) or the ads platform | CSV export or a pasted table |
+| Existing keywords and negatives | AdLlama or the ads platform | CSV export of keywords and negative lists |
+| What the business actually offers | Client website | Pasted service list |
+
+AdLlama is optional and useful for search term review and negative cleanup. Present proposed negatives for approval before any change.
 
 ---
 
@@ -15,6 +27,8 @@ This skill is built on the search term evaluation standards developed by Ruskin 
 Google Ads is fundamentally about buying search terms. A search term is a word or group of words a person types into Google. Every time someone searches, Google runs an auction and shows ads. Your job is to decide which search terms should trigger your ads and which ones should not.
 
 The only thing that matters to business owners is getting more customers (conversions) at a lower cost per conversion. Every search term decision feeds directly into that goal.
+
+Microsoft Ads search terms follow the same four decisions. Review them as a second platform when the client runs Microsoft Ads. Do not assume a Google negative already exists on Microsoft.
 
 ---
 
@@ -68,6 +82,26 @@ Target Lead Nurture (Evaluation) and Sales (Purchase) search terms. Be cautious 
 
 ---
 
+## Bulk Review Workflow
+
+When the list is long, do not decide term by term in a random order.
+
+1. **Group terms by theme.** Cluster by service, location, competitor, job-seeker, research, and junk.
+2. **Check existing coverage.** For each theme, ask whether a keyword or negative already handles it.
+3. **Flag negatives that block good terms.** If a converting search term is being blocked, that negative is a problem even if it also blocks junk.
+4. **Decide the four actions** for the remaining terms.
+5. **Present proposed negatives and new keywords in a table** and wait for approval before anything is applied.
+
+| Theme | Example terms | Likely action |
+|---|---|---|
+| High-intent service + location | "emergency dentist manhattan" | Add as exact match if new |
+| Wrong location | "dentist in albany" | Negative the location |
+| Job seeker | "dental assistant jobs" | Negative "jobs" or the hiring phrase |
+| Competitor brand | "luxury dentistry california" | Phrase negative if they are not a target |
+| Already a keyword | "teeth cleaning manhattan" | Do nothing |
+
+---
+
 ## The Decision Making Framework
 
 When you see a search term, run it through this process in order:
@@ -110,6 +144,8 @@ Block it. Find the smallest word or phrase that makes the search term bad, and n
 
 Add negatives to the **Shared Negatives List** unless the block only applies to a specific campaign or ad group, in which case add it at the appropriate level.
 
+Before adding a negative, check whether an existing negative already covers the term. Do not add a duplicate. Also check whether the new negative would block a converting search term.
+
 ---
 
 ### Decision 2: Move (Good Search Term, Wrong Location)
@@ -131,8 +167,8 @@ If a search term is good but it matched to the wrong campaign or ad group, move 
 If the search term is good, is in the right ad group, and is already added as a keyword or is a duplicate, do nothing. Adding it again just makes the account harder to manage.
 
 Also do nothing in these situations:
-- The search term is a misspelling of the keyword and the letters are adjacent on the keyboard (e.g., "azure" vs "axure" — Z and X are next to each other, likely a typo, so do not block)
-- The search term is a general product type inquiry that is relevant but low volume — keep it to avoid accidentally blocking a good future term
+- The search term is a misspelling of the keyword and the letters are adjacent on the keyboard (e.g., "azure" vs "axure". Z and X are next to each other, likely a typo, so do not block)
+- The search term is a general product type inquiry that is relevant but low volume. Keep it to avoid accidentally blocking a good future term.
 - You cannot confirm whether the business carries that specific product/variant
 
 **Examples:**
@@ -179,6 +215,17 @@ When you receive a search term, ask these questions in order:
 
 ---
 
+## Approval Before Changes
+
+Do not apply negatives or new keywords until the user approves the table. The output should list:
+
+| Search term | Decision | Negative or keyword | Match type | Level | Why |
+|---|---|---|---|---|---|
+
+If a proposed negative would block a converting term, call that out in the same table.
+
+---
+
 ## Quick Checklist
 
 Before finalizing any search term decision:
@@ -191,3 +238,7 @@ Before finalizing any search term decision:
 - [ ] If moving, are you adding the negative at the right level (ad group vs. campaign)?
 - [ ] If doing nothing, have you confirmed it is already in the account?
 - [ ] If adding, are you using exact match?
+- [ ] Did you check whether an existing negative already covers the term?
+- [ ] Did you flag any negative that would block a good or converting term?
+- [ ] Did you present proposed changes for approval before applying them?
+- [ ] If the client runs Microsoft Ads, did you review those search terms too?

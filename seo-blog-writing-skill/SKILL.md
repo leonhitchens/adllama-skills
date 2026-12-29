@@ -6,8 +6,6 @@ description: >
 
 # SEO Blog Writing
 
-From Ruskin Consulting Blog Writing SOP.
-
 The goal is a blog post that reads like a real expert wrote it, ranks well in search, and moves the reader toward a specific action. It should not read like AI generated it. It will be run through Grammarly for AI detection after writing, so every draft must pass the human writing standard.
 
 No em dashes. No AI-isms. Write with a point of view.
@@ -19,7 +17,7 @@ No em dashes. No AI-isms. Write with a point of view.
 If the user has not already provided the following, ask before doing anything else:
 
 1. **Topic** - What is the blog post about? (If not provided, offer 5 to 10 topic ideas based on the client's niche and website before proceeding.)
-2. **Focus keyword** - What keyword should this post rank for? (If not provided, pull it from Ahrefs keyword research and confirm with the user.)
+2. **Focus keyword** - What keyword should this post rank for? (If not provided, pull it from keyword research and confirm with the user.)
 3. **Client website URL** - Needed for internal link research and to check what they already rank for.
 4. **Target audience** - Who is reading this? (Industry, role, pain point, or demographic.)
 5. **CTA** - What do you want the reader to do at the end? (Call, contact form, download, book a demo, etc.)
@@ -29,20 +27,22 @@ Do not ask all six in a list. Ask in a natural way and proceed as soon as you ha
 
 ---
 
-## Step 1: Keyword Research with Ahrefs
+## Step 1: Keyword Research
 
 Run keyword research before writing a single word of the outline. The keyword data determines the primary keyword, secondary keywords, and ideal word count.
+
+Ahrefs is the main example below. If Ahrefs is not available, use Google Keyword Planner, Search Console queries, competitor pages, and a live Google search. The outline still needs a primary keyword, secondary keywords, and a target word count.
 
 ### 1a. Extract the Client's Brand Colors
 
 Before any keyword research, fetch the client's website and extract the color palette. This is used to style the final HTML output.
 
 Use `web_fetch` on the client's homepage and inspect the CSS or inline styles for:
-- **Primary color** — the dominant brand color (usually the main CTA button, header background, or logo color)
-- **Secondary color** — an accent or supporting color
-- **Text color** — the primary body text color (usually near-black)
-- **Background color** — the main page background (usually white or off-white)
-- **Font family** — the primary font used in headings and body text
+- **Primary color:** the dominant brand color (usually the main CTA button, header background, or logo color)
+- **Secondary color:** an accent or supporting color
+- **Text color:** the primary body text color (usually near-black)
+- **Background color:** the main page background (usually white or off-white)
+- **Font family:** the primary font used in headings and body text
 
 If the colors cannot be extracted from the homepage fetch, note generic fallbacks (white background, dark text, a professional accent color) and flag to the user that brand colors should be confirmed before publishing.
 
@@ -98,9 +98,9 @@ select: keyword,volume,difficulty,cpc
 limit: 30
 ```
 
-Use `Ahrefs:keywords-explorer-related-terms` twice — once for each mode:
+Use `Ahrefs:keywords-explorer-related-terms` twice, once for each mode:
 
-**also_rank_for** — keywords that pages ranking for your topic also rank for. These are the terms Google expects to see in a topically authoritative post:
+**also_rank_for:** keywords that pages ranking for your topic also rank for. These are the terms Google expects to see in a topically authoritative post:
 ```
 country: us
 keywords: [focus keyword]
@@ -110,7 +110,7 @@ order_by: volume:desc
 limit: 30
 ```
 
-**also_talk_about** — semantic keywords and concepts Google associates with the topic. Use these to fill out sections and avoid thin content:
+**also_talk_about:** semantic keywords and concepts Google associates with the topic. Use these to fill out sections and avoid thin content:
 ```
 country: us
 keywords: [focus keyword]
@@ -122,7 +122,7 @@ limit: 30
 
 ### 1e. Competitor Content Research
 
-Use `Ahrefs:serp-overview` to pull the top ranking pages for the primary keyword. This is faster and more reliable than a manual Google search and returns domain rating, backlinks, and traffic per result — all useful for assessing how hard the SERP is to crack:
+Use `Ahrefs:serp-overview` to pull the top ranking pages for the primary keyword. This is faster and more reliable than a manual Google search and returns domain rating, backlinks, and traffic per result. All of that is useful for assessing how hard the SERP is to crack:
 
 ```
 country: us
@@ -168,9 +168,9 @@ Before writing the outline, gather the source material. This is what separates a
 **External sources (3 to 5 minimum):**
 
 Prioritize sources in this order:
-1. **.gov sources** — government agencies, regulatory bodies, official statistics (e.g., bls.gov, census.gov, cdc.gov, ftc.gov). These carry the highest trust signal.
-2. **.edu sources** — university research, academic studies, institutional publications. Strong authority and trusted by Google.
-3. **Trusted industry publications** — well-known non-competitor sources: Forbes, Harvard Business Review, Gartner, McKinsey, Statista, industry-specific publications with established authority.
+1. **.gov sources:** government agencies, regulatory bodies, official statistics (e.g., bls.gov, census.gov, cdc.gov, ftc.gov). These carry the highest trust signal.
+2. **.edu sources:** university research, academic studies, institutional publications. Strong authority and trusted by Google.
+3. **Trusted industry publications:** well-known non-competitor sources: Forbes, Harvard Business Review, Gartner, McKinsey, Statista, industry-specific publications with established authority.
 
 **Never link to a competitor.** If a stat or study is only cited on a competitor's site, find the original source and link to that instead. Do not send readers to a business that competes with the client.
 
@@ -284,14 +284,14 @@ Write from the outline. Do not deviate from the structure unless there is a clea
 - Do not keyword-stuff. If a keyword appears more than once every 200 words it is probably too much.
 
 **Content type adjustments:**
-- **Informational posts:** Lead with education, not promotion. FAQ section is required. Neutral tone. Primary keyword is usually a question or "what is / how to" format. Avoid pushing the client's services too hard — the value comes from being the most helpful answer on the page.
+- **Informational posts:** Lead with education, not promotion. FAQ section is required. Neutral tone. Primary keyword is usually a question or "what is / how to" format. Avoid pushing the client's services too hard. The value comes from being the most helpful answer on the page.
 - **Commercial posts:** Comparison tables and pros/cons lists are expected. The reader is evaluating options. Include the client's services as a natural recommendation, not a sales pitch. CTA can be more prominent. Primary keyword usually contains "best", "vs", "top", or "alternatives."
 - **Transactional posts:** Short and conversion-focused. Get to the point fast. CTA is prominent and repeated. Body copy is leaner. Primary keyword usually contains "hire", "buy", "get", "services", or a location modifier.
 
 **FAQs:**
 - Include a FAQ section for any post that is primarily informational or targets question-based search terms.
 - Pull FAQ questions directly from the People Also Ask data in the keyword research (search suggestions tool). These are the exact questions Google is already surfacing for this topic.
-- Aim for 3 to 5 FAQ questions. Each answer should be 2 to 4 sentences — long enough to be useful, short enough to be scannable.
+- Aim for 3 to 5 FAQ questions. Each answer should be 2 to 4 sentences, long enough to be useful, short enough to be scannable.
 - FAQ sections improve the chance of capturing featured snippets and People Also Ask placements in Google.
 - For commercial or transactional posts (e.g., "best [product] for X"), FAQs are optional but still worth including if PAA data supports them.
 - Format as H3 questions under an H2 "Frequently Asked Questions" heading.
@@ -326,9 +326,9 @@ A supporting visual, comparison table screenshot, data visualization, or process
 
 **For each image in the draft, include a placeholder note:**
 ```
-[IMAGE: Featured image — suggest showing X. Alt text: "primary keyword + descriptive phrase"]
-[IMAGE: Mid-article — suggest showing X. Alt text: "secondary keyword + descriptive phrase"]
-[IMAGE: End-article — suggest showing X. Alt text: "descriptive phrase"]
+[IMAGE: Featured image. Suggest showing X. Alt text: "primary keyword + descriptive phrase"]
+[IMAGE: Mid-article. Suggest showing X. Alt text: "secondary keyword + descriptive phrase"]
+[IMAGE: End-article. Suggest showing X. Alt text: "descriptive phrase"]
 ```
 
 Alt text rules:
@@ -339,7 +339,7 @@ Alt text rules:
 
 ### Output format
 
-Deliver the final blog post as a styled .docx file using the docx skill. The document should be formatted using the client's brand colors extracted in Step 1a so it is ready to copy and paste directly into WordPress or any CMS with minimal reformatting needed.
+Deliver the final blog post as Markdown or plain text by default. A styled `.docx` file is optional. If the user wants a `.docx`, format it with the client's brand colors extracted in Step 1a so it is ready to copy and paste into WordPress or any CMS with minimal reformatting.
 
 **Docx styling requirements:**
 
@@ -351,11 +351,11 @@ Apply the extracted brand colors throughout the document:
 - **Highlight boxes / stat callouts:** Light background tint of the primary color with a left border in the primary color. Use these for key stats, quotes, or important callouts pulled from the research.
 - **Tables:** Header row uses the primary color as background with white text. Alternating row shading uses a light tint of the primary color.
 - **CTA block at the end:** Shaded box using the secondary color or primary color tint, with the CTA text bolded and centered.
-- **Hyperlinks:** Standard blue underline is fine — WordPress will preserve these on paste.
+- **Hyperlinks:** Standard blue underline is fine. WordPress will preserve these on paste.
 
 **Document structure (in order):**
 1. H1 title
-2. Featured image placeholder: `[IMAGE 1: Featured image — suggest showing X. Alt text: "..."]`
+2. Featured image placeholder: `[IMAGE 1: Featured image. Suggest showing X. Alt text: "..."]`
 3. Introduction
 4. Body sections (H2/H3, paragraphs, bullets, tables)
 5. Mid-article image placeholder: `[IMAGE 2: suggest showing X. Alt text: "..."]`
@@ -414,7 +414,7 @@ Before handing off the final draft, check every item:
 - [ ] External links are .gov, .edu, or trusted non-competitor sources only
 - [ ] No competitor links anywhere in the post
 - [ ] No repeated external domains
-- [ ] At least 3 internal links sourced from the client's sitemap.xml — confirmed live pages only, no 404s
+- [ ] At least 3 internal links sourced from the client's sitemap.xml, confirmed live pages only, no 404s
 - [ ] Content type confirmed and post structure matches (informational = FAQ required, commercial = comparison table, transactional = short and CTA-forward)
 - [ ] Conclusion transitions directly into the CTA
 - [ ] CTA is specific and matches the client's conversion goal
@@ -426,10 +426,10 @@ Before handing off the final draft, check every item:
 - [ ] Meta description under 160 characters and is compelling
 - [ ] URL slug is short and keyword-rich
 - [ ] Word count is within the target range determined by competitor research
-- [ ] Docx uses client brand colors for H1, H2, H3, tables, and CTA block
-- [ ] Highlight boxes used for key stats or callouts
+- [ ] If a `.docx` was requested, it uses client brand colors for H1, H2, H3, tables, and CTA block
+- [ ] Highlight boxes used for key stats or callouts when a styled document is delivered
 - [ ] Image placeholders clearly labeled with suggested subject and alt text
-- [ ] Meta section included at the end of the document (meta title, description, slug, links)
+- [ ] Meta section included at the end (meta title, description, slug, links)
 - [ ] Image placements noted
 
 ---
@@ -456,5 +456,5 @@ These are the patterns that produce low-quality output. Avoid all of them.
 | Repeating external links | Using the same domain twice dilutes the trust signal and looks lazy |
 | Using web search instead of sitemap for internal links | The sitemap returns every indexed page. Web search returns a partial, ranking-biased view. Always use the sitemap. |
 | Ignoring content type | An informational post written like a sales page will not rank. A transactional post written like an essay will not convert. Match the structure to the intent. |
-| Generic or unstyled docx output | A blog that matches the client's brand colors looks professional and pastes cleanly into WordPress. An unstyled document requires reformatting before publishing. |
+| Unstyled `.docx` when a document was requested | A blog that matches the client's brand colors looks professional and pastes cleanly into WordPress. An unstyled document requires reformatting before publishing. Markdown is fine when no document was requested. |
 | No meta section at end of document | The editor needs meta title, description, slug, and links in one place to publish correctly. Missing this creates extra back-and-forth. |
