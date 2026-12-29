@@ -49,13 +49,21 @@ Clone the repo:
 git clone https://github.com/leonhitchens/adllama-skills.git
 ```
 
-Until the GitHub rename is done, the old URL still works and redirects:
+To install every skill in one step, copy and paste one of these commands.
+
+**Claude Code** (personal skills in `~/.claude/skills/`):
 
 ```bash
-git clone https://github.com/leonhitchens/marketing-boost-skills.git
+rm -rf /tmp/adllama-skills && git clone https://github.com/leonhitchens/adllama-skills.git /tmp/adllama-skills && mkdir -p ~/.claude/skills && cp -R /tmp/adllama-skills/*-skill ~/.claude/skills/
 ```
 
-Then copy the skill folders into the skills directory your assistant uses.
+**Cursor** (run this from the project root so the folders land in `.cursor/skills/`):
+
+```bash
+rm -rf /tmp/adllama-skills && git clone https://github.com/leonhitchens/adllama-skills.git /tmp/adllama-skills && mkdir -p .cursor/skills && cp -R /tmp/adllama-skills/*-skill .cursor/skills/
+```
+
+You can also copy skill folders by hand after you clone. You can copy one folder or all of them.
 
 **Claude Code:** copy the folders into `~/.claude/skills/` (personal) or `.claude/skills/` in a project.
 
@@ -139,3 +147,9 @@ Personal or agency-specific material belongs in an `examples/` folder inside the
 ## Writing standard
 
 When a skill produces client-facing copy, follow `grammar-skill/SKILL.md`. That includes no em dashes, no chatbot filler, and plain sentences a person would actually say.
+
+---
+
+## License
+
+This project is released under the MIT License. See [LICENSE](LICENSE).
