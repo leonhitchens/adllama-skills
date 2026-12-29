@@ -6,8 +6,6 @@ description: >
 
 # Landing Pages
 
-From Ruskin Consulting Training Module 38.
-
 A landing page is a standalone page separate from the main website. It has one goal, one purpose, and one call-to-action. Landing pages are used to capture leads or drive sales. You will almost always get better results sending paid traffic to a dedicated landing page than to the homepage or any general website page.
 
 **For the full website beyond the landing page, also reference the website-design skill. The two skills work together.**
@@ -221,6 +219,20 @@ The thank-you page is also where the conversion event fires in Google Ads and GA
 
 ---
 
+## Load and Tracking Check
+
+Before you send paid traffic, confirm the page actually works:
+
+- The URL returns HTTP 200. A 404, redirect loop, or timeout will get ads disapproved for DESTINATION_NOT_WORKING.
+- The form submits and lands on the thank-you page.
+- The conversion event fires in GA4 and Google Ads after a test submit.
+- Click-to-call works on mobile if phone calls are a conversion.
+- The page is reachable without a login, geo-block, or broken SSL warning.
+
+If any of these fail, stop the campaign or pause the ads until the destination is fixed.
+
+---
+
 ## Landing Page Audit Checklist
 
 Use this when reviewing any landing page receiving paid traffic.
@@ -242,10 +254,12 @@ Use this when reviewing any landing page receiving paid traffic.
 
 **Technical:**
 - [ ] Page loads in under 3 seconds on mobile (check Google PageSpeed Insights)
+- [ ] Page returns HTTP 200
 - [ ] Page is on HTTPS
 - [ ] Page is mobile responsive
-- [ ] Third-party scripts are minimized — no unnecessary chat widgets, social embeds, or extra pixels
+- [ ] Third-party scripts are minimized. No unnecessary chat widgets, social embeds, or extra pixels.
 - [ ] Form submits correctly and confirmation page fires the conversion event
+- [ ] Call tracking works if phone calls are a conversion
 - [ ] Conversion tracking active and recording in Google Ads and GA4
 - [ ] Thank-you page confirms submission and sets expectations for next steps
 

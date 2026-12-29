@@ -4,29 +4,24 @@ description: >
   Use this skill for recurring weekly Google Ads account check-ins. Triggers include: "weekly check-in", "weekly account review", "do the weekly check-in for", "ACE the account", "run ACE", "do ACE", "check in on this account", "weekly optimization", or any request to do a regular ongoing review of a Google Ads account. For a brand new account or one not reviewed in over a year, use the account-checkin-ash skill instead.
 ---
 
-## Connector Reference
-
-These are the MCPs used in this skill and when to use each:
-
-| Connector | Tool Prefix | Use For |
-|---|---|---|
-| Google Ads MCP | `Google Ads MCP:search` | All Google Ads queries. Requires `customer_id`. Uses `orderings` (list) not `order_by` (string). |
-| Google Analytics MCP | `Google Analytics MCP:ga4_overview`, `ga4_sources` | GA4 analytics. Requires `propertyId`. |
-| GSC MCP | `GSC MCP:gsc_performance_overview` etc. | Direct Google Search Console queries. Requires `siteUrl`. |
-| Basecamp Railway | `Basecamp Railway:search_projects` etc. | Project management and task tracking. |
-| Ahrefs | `Ahrefs:*` | SEO data, rank tracking, site audit, keyword research. |
-
-**Google Ads MCP parameter note:** The `customer_id` must be passed as a string of digits with no dashes (e.g., `"1234567890"` not `"123-456-7890"`). Use `orderings` as a list (e.g., `["metrics.cost_micros DESC"]`) not `order_by` as a string.
-
----
-
 # Weekly Account Check-In (ACE)
-
-From Ruskin Consulting Training Module 25.
 
 The weekly check-in follows the ACE framework: Account, Competition, Edits and Expansion. The goal is to ACE the account every week. The heart of the account is always search terms and pairing a search term to an ad. Everything in ACE serves that core.
 
 **Return to ASH steps 7 through 10 (Account Organization, Keywords, Campaign Settings, Checklists) once a year to make sure the account foundation is still solid.**
+
+---
+
+## Data sources
+
+| Need | Preferred | Fallback |
+|---|---|---|
+| Google Ads spend, search terms, keywords, impression share | [AdLlama](https://adllama.com) or a Google Ads connector | CSV export from the Google Ads UI, or a pasted table |
+| GA4 | GA4 connector | GA4 export or a pasted report |
+| Competitor ads and keywords | Ahrefs, Auction Insights, or a live Google search | Manual search in the client's location |
+| Client notes | Your project management tool or call notes | Timeglass, or a pasted transcript. Older calls may be in Fathom. |
+
+AdLlama is optional. It is useful for weekly search term review, negative cleanup, and pacing.
 
 ---
 
@@ -47,40 +42,44 @@ Every week these metrics should be moving in the right direction. Use these as y
 | Search Impression Share Lost to Rank | Down |
 | Search Impression Share Lost to Budget | Down or stable |
 
+When a week looks odd, compare it against the prior 90 days before you change bids or budgets. One noisy week is not a trend.
+
 ---
 
 ## The 10 Steps of ACE
 
-### Step 1: Billing, Notifications, and Account Overview
+### Step 1: Billing, Notifications, Pacing, and Account Overview
 
 **Billing check:**
 
-Use `Google Ads MCP:search` to pull this month's total spend:
-
-```
-resource: campaign
-fields: [metrics.cost_micros]
-conditions: ["segments.date DURING THIS_MONTH"]
-customer_id: [client ID]
-```
-
-Divide `cost_micros` by 1,000,000 for dollars. Then apply the pacing formula:
+Pull this month's total spend. Then apply the pacing formula:
 
 **Expected Spend = (Monthly Budget x Today's Date) / Days in Month**
 
 If actual spend is above expected: reduce budgets and bids.
-If actual spend is below expected: increase bids.
+If actual spend is below expected: increase bids only after you know the cause.
 
-**Diagnosing underpacing:** Before increasing bids, check Step 5 (Impression Share) first. A campaign that is underpacing AND losing IS to rank has a Quality Score problem, not a bid problem. A campaign underpacing AND losing IS to budget needs a higher budget. Treating the wrong cause wastes time.
+**Diagnosing underpacing:** Before increasing bids, check Step 5 (Impression Share) first.
+- Underpacing AND losing impression share to budget: the campaign needs a higher budget.
+- Underpacing AND losing impression share to rank: this is a Quality Score or bid problem, not a budget problem.
+- Underpacing with healthy impression share: check bid strategy stage, disapprovals, and whether the campaign is limited.
+
+Treating the wrong cause wastes time. For a dedicated pacing pass, use the budget-pacing skill.
 
 If the credit card on file is not working, notify the manager and the client immediately and follow up daily until resolved.
+
+**Health items to catch in this step:**
+- New disapproved ads
+- Limited campaigns
+- Paused campaigns that should be live
+- Campaigns that stopped spending
 
 **Notifications:**
 Review all Google Ads notifications (the bell icon). Act on anything sensible. Dismiss everything else. There should be zero unread notifications when you finish the check-in.
 
 **Account overview graphs:**
 
-Use `Google Ads MCP:search` to pull 30-day and 90-day trend data. Review these five metric pairs and check that each is moving in the right direction:
+Pull 30-day and 90-day trend data. Review these five metric pairs and check that each is moving in the right direction:
 
 | Graph Pair | What to Look For |
 |---|---|
@@ -98,11 +97,11 @@ Review every recommendation in the Google Ads Recommendations tab. Apply ones th
 
 **Critical: Check Auto-Apply settings every single week.**
 
-Google silently re-enables auto-apply settings without warning. The navigation location has also moved over time — as of late 2025 it sits just above the regular recommendations section. Check every week regardless of where it has moved.
+Google silently re-enables auto-apply settings without warning. The navigation location has also moved over time. As of late 2025 it sits just above the regular recommendations section. Check every week regardless of where it has moved.
 
 Only one setting should ever be ON:
 
-- "Remove Conflicting Negative Keywords" — this automatically removes negative keywords that are blocking your own ads from showing, which is what you want.
+- "Remove Conflicting Negative Keywords": this automatically removes negative keywords that are blocking your own ads from showing, which is what you want.
 
 Everything else must be OFF. This includes but is not limited to:
 - Upgrade keywords to broad match
@@ -122,23 +121,7 @@ Google uses auto-apply to optimize its own revenue, not yours. Bid strategy chan
 
 This is the most important step. Do it every single week without exception.
 
-Use `Google Ads MCP:search` to pull search terms from the past 7 days:
-
-```
-resource: search_term_view
-fields: [
-  search_term_view.search_term,
-  search_term_view.ad_group,
-  metrics.clicks,
-  metrics.impressions,
-  metrics.ctr,
-  metrics.conversions,
-  metrics.cost_micros
-]
-conditions: ["segments.date DURING LAST_7_DAYS"]
-order_by: metrics.impressions DESC
-customer_id: [client ID]
-```
+Pull search terms from the past 7 days. Include Microsoft Ads search terms if the client runs that platform too.
 
 For every search term, make one of four decisions. Refer to the search-terms skill for the full decision framework.
 
@@ -151,6 +134,8 @@ For every search term, make one of four decisions. Refer to the search-terms ski
 
 If you find no negative keywords to add from the search terms report, go to the master negatives list and upload additional negatives to the Shared Library. Clients should see negative keyword work happening every week.
 
+Present proposed negatives for approval before any change is applied.
+
 ---
 
 ### Step 4: Keywords and Negative Keywords
@@ -160,27 +145,7 @@ Review all keywords across every ad group and campaign. For each keyword ask:
 - Is it in the correct match type?
 - Is it in the correct ad group?
 
-Use `Google Ads MCP:search` to pull all active keywords with performance data:
-
-```
-resource: keyword_view
-fields: [
-  ad_group_criterion.keyword.text,
-  ad_group_criterion.keyword.match_type,
-  ad_group.name,
-  campaign.name,
-  metrics.clicks,
-  metrics.impressions,
-  metrics.ctr,
-  metrics.conversions,
-  metrics.cost_micros
-]
-conditions: [
-  "ad_group_criterion.status = ENABLED",
-  "segments.date DURING LAST_30_DAYS"
-]
-customer_id: [client ID]
-```
+Pull all active keywords with performance data for the last 30 days.
 
 For negative keywords, ask:
 - Could any of these negatives block important search terms?
@@ -188,34 +153,21 @@ For negative keywords, ask:
 - Could negatives be grouped or simplified?
 - Are they placed at the right level (account, campaign, or ad group)?
 - Are there duplicates that can be removed?
+- Are any negatives redundant, or in conflict with a keyword you still want to serve?
 
-Bad negative keywords are more dangerous than bad keywords. Triple-check every one.
+Bad negative keywords are more dangerous than bad keywords. Triple-check every one. For a dedicated cleanup, use the negative-keyword-cleanup skill.
 
 ---
 
 ### Step 5: Search Impression Share
 
-Review Impression Share across every campaign. Use `Google Ads MCP:search`:
-
-```
-resource: campaign
-fields: [
-  campaign.name,
-  metrics.search_impression_share,
-  metrics.search_top_impression_share,
-  metrics.search_absolute_top_impression_share,
-  metrics.search_rank_lost_impression_share,
-  metrics.search_budget_lost_impression_share
-]
-conditions: ["segments.date DURING LAST_30_DAYS"]
-customer_id: [client ID]
-```
+Review Impression Share across every campaign for the last 30 days.
 
 **How to interpret the results:**
 
 | Metric | Target | Action if Off Target |
 |---|---|---|
-| Impr. (Top %) | Close to 100% — below 90% needs work | Improve Quality Scores, increase bids |
+| Impr. (Top %) | Close to 100%. Below 90% needs work. | Improve Quality Scores, increase bids |
 | Impr. (Abs. Top %) | Below 30% for non-branding campaigns | If too high, CPC is likely inflated |
 | Lost IS (Rank) | As low as possible | Review Quality Scores in Step 6 |
 | Lost IS (Budget) | Near zero | Reduce bids or request higher budget from client |
@@ -224,7 +176,7 @@ customer_id: [client ID]
 
 ### Step 5b: Smart Bidding Health Check
 
-After reviewing Impression Share, check the bid strategy on every campaign. Ruskin uses Smart Bidding on all campaigns. Manual CPC and Enhanced CPC are never used.
+After reviewing Impression Share, check the bid strategy on every campaign. A common agency approach is Smart Bidding on all campaigns. Manual CPC and Enhanced CPC are never used.
 
 **The Smart Bidding progression:**
 
@@ -241,44 +193,13 @@ After reviewing Impression Share, check the bid strategy on every campaign. Rusk
 - Is a Max Conversions campaign hitting at least 30 conversions per month? If no, hold here longer before moving to tCPA/tROAS.
 - Is a tCPA or tROAS campaign struggling to spend or losing conversion volume? If yes, step back to Max Conversions or Max Clicks and restart the progression.
 
-**Use `Google Ads MCP:search` to check current bid strategies:**
-
-```
-resource: campaign
-fields: [
-  campaign.name,
-  campaign.bidding_strategy_type,
-  campaign.target_cpa.target_cpa_micros,
-  campaign.target_roas.target_roas,
-  metrics.conversions,
-  metrics.cost_micros
-]
-conditions: ["segments.date DURING LAST_30_DAYS"]
-customer_id: [client ID]
-```
-
-Note: `campaign.bidding_strategy_type` returns values like `MAXIMIZE_CLICKS`, `MAXIMIZE_CONVERSIONS`, `TARGET_CPA`, `TARGET_ROAS`. Flag any campaign showing `MANUAL_CPC` or `ENHANCED_CPC` as misconfigured.
+Flag any campaign showing Manual CPC or Enhanced CPC as misconfigured.
 
 ---
 
 ### Step 6: Quality Scores
 
-If Step 5 showed significant Lost IS due to rank, go through every keyword's Quality Score. Use `Google Ads MCP:search`:
-
-```
-resource: keyword_view
-fields: [
-  ad_group_criterion.keyword.text,
-  ad_group.name,
-  campaign.name,
-  ad_group_criterion.quality_info.quality_score,
-  ad_group_criterion.quality_info.search_predicted_ctr,
-  ad_group_criterion.quality_info.ad_relevance,
-  ad_group_criterion.quality_info.landing_page_experience
-]
-conditions: ["ad_group_criterion.status = ENABLED"]
-customer_id: [client ID]
-```
+If Step 5 showed significant Lost IS due to rank, go through every keyword's Quality Score.
 
 **What each component tells you and what to do:**
 
@@ -301,6 +222,7 @@ Prioritize ad groups where Expected CTR is Below Average from Step 6. For those 
 - Make sure the search term is matched in Headline 1
 - Add more specific unique value propositions in Headlines 2 through 5
 - Confirm the CTA is present in at least one description
+- Flag ad groups with too few headlines or missing assets
 
 **Ad Rotation note:** Campaigns using Smart Bidding (Max Clicks, Max Conversions, tCPA, tROAS) will have ad rotation automatically forced to "Optimize" by Google regardless of what you set. This is expected behavior. Set ad groups to "Do not optimize: Rotate indefinitely" only when you are running a deliberate A/B test and want equal exposure. For all evergreen ad groups, Optimize is fine since Smart Bidding is handling delivery.
 
@@ -317,9 +239,9 @@ Do competitor research any week where:
 
 **How to research:**
 
-Use `Ahrefs:site-explorer-organic-competitors` to identify the top competitors for the client's domain. Then use `Ahrefs:site-explorer-organic-keywords` and `Ahrefs:site-explorer-paid-pages` to see what keywords competitors rank for and what pages they are bidding on.
+If you have Ahrefs, identify the top competitors for the client's domain, then see what keywords competitors rank for and what pages they are bidding on.
 
-Also Google the main search terms directly within the client's target location. Look at every ad that shows up. Read the headlines, value propositions, and CTAs. What are competitors saying that you are not? What angles have they found that you can test?
+If you do not have Ahrefs, use Auction Insights in Google Ads to see who is showing in the same auctions, then Google the main search terms in the client's target location. Look at every ad that shows up. Read the headlines, value propositions, and CTAs. What are competitors saying that you are not? What angles have they found that you can test?
 
 Use what you find to:
 - Write better ads with sharper UVPs
@@ -332,15 +254,7 @@ Use what you find to:
 
 Every week, confirm both GA4 and the website are functioning correctly.
 
-Use `Google Analytics MCP:ga4_overview` with the past 7 days to check for anything unusual:
-
-```
-propertyId: [client GA4 property ID]
-startDate: [7 days ago]
-endDate: [today]
-```
-
-Use `Google Analytics MCP:ga4_sources` to confirm paid search traffic is showing up and conversion events are firing.
+Pull GA4 for the past 7 days and confirm paid search traffic is showing up and conversion events are firing.
 
 **What to look for in GA4:**
 - No abnormal traffic spikes or drops
@@ -349,20 +263,11 @@ Use `Google Analytics MCP:ga4_sources` to confirm paid search traffic is showing
 
 **Conversion tracking check in Google Ads:**
 
-Pull conversion data for the past 7 days using `Google Ads MCP:search`:
-
-```
-resource: campaign
-fields: [campaign.name, metrics.conversions, metrics.all_conversions, metrics.cost_per_conversion]
-conditions: ["segments.date DURING LAST_7_DAYS"]
-customer_id: [client ID]
-```
-
-If conversions drop to zero or near zero for a campaign that normally converts, investigate immediately. Do not assume it is a slow period until you have ruled out a tracking break. Check the conversion actions in Google Ads, verify the tag is still firing in GA4, and test the form or phone number manually.
+Pull conversion data for the past 7 days. If conversions drop to zero or near zero for a campaign that normally converts, investigate immediately. Do not assume it is a slow period until you have ruled out a tracking break. Check the conversion actions in Google Ads, verify the tag is still firing in GA4, and test the form or phone number manually.
 
 **Day-of-week and hour performance check (do this monthly or when diagnosing spend issues):**
 
-Use `Google Ads MCP:search` with `segments.day_of_week` or `segments.hour` to pull performance by time slot. Look for:
+Pull performance by day of week or hour. Look for:
 - Days or hours with high spend but zero conversions (consider excluding from the ad schedule)
 - Days or hours with strong conversion rates that could benefit from a bid uplift
 - Service businesses in particular often waste budget on weekends or after hours when nobody answers the phone
@@ -373,7 +278,7 @@ Use `Google Ads MCP:search` with `segments.day_of_week` or `segments.hour` to pu
 - Phone numbers and emails are clickable
 - Website formatting is not broken on mobile
 
-If you find an issue with GA4, conversion tracking, or the website, flag it to the project manager immediately. Do not wait for the next check-in.
+If you find an issue with GA4, conversion tracking, or the website, flag it immediately. Do not wait for the next check-in.
 
 ---
 
@@ -403,19 +308,21 @@ Write the deliverable down. Set a target. Check it at the start of next week's c
 
 Run through this at the end of every check-in before closing the account:
 
-- [ ] Budget pacing checked and adjusted if needed
+- [ ] Budget pacing checked and the cause of any underpacing named (budget vs rank)
 - [ ] Credit card confirmed working
+- [ ] New disapprovals, limited campaigns, and paused campaigns that should be live reviewed
 - [ ] All notifications reviewed and cleared
 - [ ] Account overview graphs reviewed across all 5 metric pairs
+- [ ] Odd weeks compared against the prior 90 days
 - [ ] Recommendations tab reviewed and irrelevant ones dismissed
 - [ ] Auto-apply settings verified (only "Remove Conflicting Negative Keywords" is ON)
 - [ ] Search terms reviewed for the past 7 days
 - [ ] New exact match keywords added for good search terms
-- [ ] Negative keywords added for bad search terms
+- [ ] Proposed negatives listed for approval before any change
 - [ ] Keywords reviewed for match type and placement
-- [ ] Negative keywords audited for dangerous blocks
+- [ ] Negative keywords audited for dangerous blocks, duplicates, and conflicts
 - [ ] Impression Share reviewed across all campaigns
-- [ ] Bid strategy checked per campaign (Max Clicks, Max Conversions, tCPA, or tROAS — no Manual CPC or Enhanced CPC)
+- [ ] Bid strategy checked per campaign (Max Clicks, Max Conversions, tCPA, or tROAS. No Manual CPC or Enhanced CPC)
 - [ ] Campaigns on tCPA/tROAS confirmed to have 30+ conversions per month
 - [ ] Any campaign struggling to spend stepped back to Max Clicks to restart progression
 - [ ] Quality Scores reviewed (especially if Lost IS to Rank is high)

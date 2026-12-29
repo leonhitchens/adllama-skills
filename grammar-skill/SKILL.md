@@ -6,7 +6,7 @@ description: >
 
 # Grammar Writing Skill
 
-This skill is built on the grammar standards established by Ruskin Consulting in their internal Training Module 1. The rules apply to any written content — not just marketing or agency work. Use them when writing or reviewing anything that needs to be clear, correct, and professional.
+These rules apply to any written content, including marketing and agency work. Use them when writing or reviewing anything that needs to be clear, correct, and professional.
 
 ---
 
@@ -163,10 +163,10 @@ Examples:
 ## Rule 7: Writing Style Standards
 
 ### No Em Dashes
-Never use em dashes (--) in any written content. Replace them with a comma, period, colon, or rewrite the sentence.
-- Incorrect: "The campaign performed well -- especially in Q4."
+Never use em dashes in any written content. That includes the long dash character and two hyphens used as a dash. Replace them with a comma, period, colon, or rewrite the sentence.
+- Incorrect: joining "The campaign performed well" to "especially in Q4" with a dash.
 - Correct: "The campaign performed well, especially in Q4."
-- Incorrect: "We have three options -- call, email, or meet."
+- Incorrect: introducing a list with a dash after "We have three options."
 - Correct: "We have three options: call, email, or meet."
 
 ### Avoid AI-isms
@@ -202,6 +202,74 @@ Write like a person. Use plain, direct language. If a word or phrase sounds like
 
 ---
 
+## Rule 8: Sounding Like a Person, Not Like AI
+
+Rule 7 covers individual words. This rule covers the patterns that make an entire email or reply read as machine-written even when every word on the banned list is gone. These came out of real client email drafts that were rejected for sounding artificial.
+
+### Never mirror the source document's language back
+
+When responding to a document, proposal, or email, do not repeat its framing or phrasing back to the sender. It reads like a summary bot rather than a person with an opinion. Put the idea in your own words, or better, in the words you would actually use out loud.
+
+- Incorrect: "At $15,000 to $25,000, this is a trust and consultation game rather than a volume game, and the document gets that."
+- Correct: "Nobody drops $20,000 on their teeth off a form fill and a same-day booking, so treating this as a slow sale is the right call."
+
+### Skip the reviewer preamble
+
+Phrases that announce how thoroughly you reviewed something add nothing and sound canned. Get to the point.
+
+Phrases to avoid:
+
+- "I read it end to end"
+- "I read through the whole thing"
+- "I've reviewed the document in detail"
+- "The core positioning is correct"
+- "The overall direction is sound"
+- "You raise some excellent points"
+
+Use something plain instead: "Went through the doc." Then say what you think.
+
+### No bolded label headers in emails
+
+Bolded category labels in front of paragraphs belong in a slide deck or a report, not an email to a person. Write in paragraphs and let the topic sentence do the work.
+
+- Incorrect: "**Photography and video.** Every ad concept depends on before-and-afters."
+- Correct: "Where I'd slow down is the assets. Almost every ad concept in there leans on before-and-afters."
+
+### Say it the way you would say it out loud
+
+If you would not say the sentence to the person across a table, rewrite it. Contractions are good. Short sentences are good. Fragments are occasionally fine.
+
+- Incorrect: "Without tracking in place, we lack the data required to attribute lead sources."
+- Correct: "Otherwise we won't know where leads are coming from."
+
+### Ask instead of assume
+
+Do not state something as fact when you have not verified it, and do not prescribe a solution to a problem the person may have already solved. Ask what they have first, then react.
+
+- Incorrect: "I'd book a photographer for your next five cases."
+- Correct: "Do you have real photos or video from cases you've already done? Send me whatever you've got and I'll tell you what's usable."
+
+This also avoids the embarrassment of recommending work that is already finished.
+
+### Additional phrases to avoid
+
+On top of the Rule 7 list:
+
+- "That said"
+- "Here's the thing"
+- "Let's dive in"
+- "Moving forward"
+- "Circle back"
+- "As we discussed"
+- "I wanted to reach out"
+- "Please don't hesitate to"
+- "A few things to consider"
+- "It's a balancing act"
+- "Not just X, but Y"
+- "It's not about X, it's about Y"
+
+The last two are the most common tell. A sentence built on that contrast almost always sounds written by a machine. Say the thing directly instead.
+
 ## Quick Checklist for Any Piece of Writing
 
 Before finalizing any written content, verify:
@@ -220,3 +288,9 @@ Before finalizing any written content, verify:
 - [ ] Commonly confused words are used correctly
 - [ ] No em dashes
 - [ ] No AI-isms or filler language
+- [ ] Nothing is echoed back from the source document in its own words
+- [ ] No reviewer preamble ("I read it end to end")
+- [ ] No bolded label headers in an email
+- [ ] Every sentence is one you would actually say out loud
+- [ ] Nothing is asserted as fact that has not been verified
+- [ ] No "not just X, but Y" contrast constructions

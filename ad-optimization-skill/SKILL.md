@@ -6,7 +6,7 @@ description: >
 
 # Ad Optimization
 
-From Ruskin Consulting Training Modules 16 and 17.
+You will spend more time optimizing existing ads than creating new ones. Learn this process well.
 
 ---
 
@@ -15,7 +15,11 @@ From Ruskin Consulting Training Modules 16 and 17.
 1. Write ads that earn high Quality Scores so Ad Rank goes up and CPC goes down
 2. Identify and pause underperforming ads so only the best ads run
 
-You will spend more time optimizing existing ads than creating new ones. Learn this process well.
+---
+
+## Data sources
+
+Pull ad-level clicks, impressions, Impr. (Top) %, and Impr. (Abs. Top) % from Google Ads. [AdLlama](https://adllama.com) can supply this if it is connected. A CSV export or a pasted table works just as well.
 
 ---
 
@@ -74,7 +78,7 @@ How relevant and easy to navigate your landing page is. Google tracks bounce rat
 - Up to **4 descriptions** (90 characters max each)
 - Google's AI tests combinations and shows the best performing ones more often
 
-### Ruskin RSA Writing Practices
+### RSA writing practices
 
 **Headlines:**
 - Write all 15. More variety gives Google's AI more to test with.
@@ -92,6 +96,21 @@ How relevant and easy to navigate your landing page is. Google tracks bounce rat
 
 **CTAs and Position 3:**
 Since the 3rd headline often does not show when headlines 1 and 2 are long, include a CTA at the end of at least one description. This ensures the CTA still gets seen.
+
+### RSA asset checks
+
+Before you judge CTR, confirm the ad is actually complete:
+
+| Check | What to flag |
+|---|---|
+| Headline count | Fewer than 15 headlines. Thin RSAs give Google less to test. |
+| Description count | Fewer than 4 descriptions |
+| Pinning | Too many pins. Pin Headline 1 only when you need the search term match locked. |
+| Ad strength | "Poor" or "Average" with an obvious gap (missing keyword, missing CTA, repeated headlines) |
+| Final URL | Homepage or a generic page when a matching landing page exists |
+| Assets | Missing sitelinks, callouts, or structured snippets at campaign or account level |
+
+Ad strength is a hint, not a verdict. A "Good" ad can still lose the 2-click test. A "Poor" ad with a full headline set still needs the three-factor check before you pause it.
 
 ### Pinning
 
@@ -124,7 +143,7 @@ However, CTR alone is not enough to decide which ads to pause. You need two more
 
 ### The 3-Factor Ad Optimization Framework
 
-Think of each ad as an NBA team and each impression as a game played. Before declaring a winner you need to ask:
+Think of each ad as a team and each impression as a game played. Before declaring a winner you need to ask:
 1. Was enough data collected? (Did they play enough games?)
 2. Was it a fair comparison? (Did both teams play on the same court?)
 3. Who actually won? (Which ad had the higher CTR?)
@@ -160,9 +179,9 @@ Min. Impr. (Abs. Top) % = 0.80 x Ad Group Avg. Impr. (Abs. Top) %
 If an ad's Impr. (Top) % or Impr. (Abs. Top) % is below either minimum, it did not have a fair comparison. Do not pause it yet.
 
 Example:
-- Ad group avg Impr. (Top) % = 84.67% → Minimum = 0.80 x 84.67% = **67.74%**
-- Ad group avg Impr. (Abs. Top) % = 64.46% → Minimum = 0.80 x 64.46% = **51.57%**
-- Ad 3 has Impr. (Abs. Top) % of 45.83% which is below 51.57% → Do not pause Ad 3
+- Ad group avg Impr. (Top) % = 84.67%. Minimum = 0.80 x 84.67% = **67.74%**
+- Ad group avg Impr. (Abs. Top) % = 64.46%. Minimum = 0.80 x 64.46% = **51.57%**
+- Ad 3 has Impr. (Abs. Top) % of 45.83% which is below 51.57%. Do not pause Ad 3.
 
 ---
 
@@ -171,15 +190,15 @@ Example:
 Once an ad passes both checks above, apply the 2-click test to determine if it should be paused.
 
 **Formula:**
-**If (Ad Clicks + 2) / Ad Impressions > Ad Group Average CTR → Keep the ad**
-**If (Ad Clicks + 2) / Ad Impressions < Ad Group Average CTR → Pause the ad**
+**If (Ad Clicks + 2) / Ad Impressions > Ad Group Average CTR, keep the ad**
+**If (Ad Clicks + 2) / Ad Impressions < Ad Group Average CTR, pause the ad**
 
 The +2 gives every ad a small buffer to account for variance. If an ad still cannot beat the group average even with 2 free clicks, it is underperforming.
 
 Example:
 - Ad Group Avg CTR = 6.46%
-- Ad 2: (5+2) / 69 = 10.14% → 10.14% > 6.46% → **Keep**
-- Ad 3: (1+2) / 59 = 5.08% → Already excluded by fair comparison check → **Do not pause**
+- Ad 2: (5+2) / 69 = 10.14%. 10.14% > 6.46%. **Keep**
+- Ad 3: (1+2) / 59 = 5.08%. Already excluded by fair comparison check. **Do not pause**
 
 ---
 
